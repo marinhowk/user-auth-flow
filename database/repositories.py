@@ -30,3 +30,13 @@ class UserRespository:
             return False
 
         return Users.verificar_senha(senha, usuario["senha"])
+
+    def redefinir_senha_usuario(self, senha, email):
+        query = """
+        UPDATE users SET senha = %s WHERE email = %s
+        """
+
+        nova_senha = Users.redefinir_senha(senha)
+
+        self.cursor.execute(query, (nova_senha, email))
+        self.conn.commit()

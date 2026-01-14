@@ -61,7 +61,30 @@ def cadastro():
     print("Número máximo de tentativas atingido. Código expirado.")
 
 def redefinir_senha():
-    pass
+    titulo("Redefinição de Senha")
+
+    email = input("Informe o e-mail cadastrado: ")
+    usuario = repo.buscar_email(email)
+
+    if not usuario:
+        print("Usuário não encontrado!")
+        menu_principal()
+        escolha_menu()
+
+    senha = input("Informe a nova senha: ")
+    confirmar = input("Confirme a nova senha: ")
+
+    if not senha or not confirmar:
+        print("Preencha todos os campos.")
+        return
+
+    if senha != confirmar:
+        print("As senhas não coincidem.")
+
+    else:
+        repo.redefinir_senha_usuario(senha, email)
+        print("Senha redefinida com sucesso")
+        login()
 
 def pagina_inicial():
     print("Bem Vindo.")
